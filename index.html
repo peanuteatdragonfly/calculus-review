@@ -2,8 +2,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#173e39;font:16px/1.65 system-ui,sans-serif}header{background:#fffefa;border-bottom:1px solid #dedfd7}header div,main{width:min(1020px,92%);margin:auto}header div,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header div{padding:15px 0}strong{font: bold 21px Georgia,serif}i{background:#15564e;color:white;padding:4px 12px;border-radius:11px}button,a,select,input{font:inherit;color:inherit;cursor:pointer;text-decoration:none;border:1px solid #d9e0d9;border-radius:12px;background:white;padding:10px 15px;max-width:100%}nav button{background:none;border:0;padding:8px 13px}button:hover,a:hover,.on{background:#e1efe7;color:#116254}main{padding:28px 0 80px}.hero,.box,article{border-radius:22px;padding:26px;background:white;border:1px solid #e0e4db}.hero{background:#124c45;color:white;position:relative;overflow:hidden;padding:36px;border:0}.hero div{position:relative;width:60%}svg{position:absolute;right:0;top:0;height:100%;width:45%}h1,h2,h3,p{margin:8px 0 16px}h1{font-size:clamp(27px,4vw,41px)}h2{font-size:22px;margin-top:25px}small,label{color:#57736e;font-size:14px}.hero small{color:#b8e0d6;letter-spacing:2px}.go,.yes{background:#146156;color:white;border:none}.hero button{background:#ffda91;color:#243f37;border:0;font-weight:600}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.box{text-align:left;padding:21px;display:block}.box b{display:block;font-size:19px;margin:10px 0 5px}.box span{float:right}progress{width:100%;height:7px;accent-color:#22816d}section{display:grid;gap:10px;margin:14px 0}section button,section a{text-align:left;overflow-wrap:anywhere}.no{background:#fbe3dc;color:#913620}details{padding:14px;background:#edf3ec;border-radius:13px;margin:12px 0}summary{cursor:pointer}article{max-width:780px;margin:18px auto}article h2{font:600 23px/1.75 Georgia,serif;overflow-wrap:anywhere}dialog{border:0;border-radius:18px;width:min(96%,980px);color:inherit;padding:14px}dialog::backdrop{background:#082922bb}img{width:100%;display:block;margin:auto}#paper{overflow:auto;max-height:65dvh;margin:10px 0;background:#eee}#timer{color:#ac501f;font-weight:bold}footer{margin-top:28px}button:disabled{cursor:default;opacity:1}button:disabled:not(.yes,.no){background:white}
 @media(max-width:720px){nav{width:100%;gap:0}nav button{padding:7px 5px;font-size:15px}header div{padding:12px 0 6px}.hero{padding:22px}.hero div{width:100%}svg{height:48%;top:auto;bottom:0;width:43%}.hero p{width:65%;font-size:14px}.grid{grid-template-columns:1fr 1fr;gap:9px}.box{padding:14px;border-radius:16px}.box b{font-size:16px}.box small{font-size:12px}main{padding-top:16px}article{padding:16px}article h2{font-size:20px}button,select{padding:9px 11px}dialog{padding:9px}.row{gap:5px}}
-.lesson{background:#eff6ef;padding:17px;border-radius:15px;margin:15px 0}.lesson b{color:#135d52}.lesson button,.filters button{font-size:14px;padding:7px 11px;margin:5px 4px 0 0}.lesson p{margin-bottom:8px}section button small{font-size:12px}.drill{padding:16px 0 0}.drill b{font-size:19px}textarea{width:100%;display:block;font:inherit;background:#fffcf5;color:inherit;padding:12px;border-radius:12px;border:1px solid #ced9d1;margin:8px 0 16px}#result{overflow-wrap:anywhere}#result .row{margin-top:12px}.lesson button{white-space:normal;overflow-wrap:anywhere}</style>
-<header><div><strong><i>∫</i>　微积分手记</strong><label id=score></label><nav></nav></div></header><div style="margin:14px auto 0;width:min(1020px,92%)"><button onclick="choose()" id="import">导入本地课件</button> <small>选择配套的 calculus-materials.zip，无需解压。文件仅在本机读取，练习可直接使用。</small><input hidden type="file" id="input" onchange="loadPack(this.files[0])"></div><main></main><dialog><div class=row><b id=title></b><span id=timer></span><button onclick="dlg.close()">关闭 ×</button></div><div id=paper><img alt="课件原页" onclick="zoom()"></div><div class=row><button onclick="flip(-1)">上一页</button><select id=pg onchange="page(f,+this.value)"></select><button onclick="flip(1)">下一页</button><button onclick="zoom()">缩放</button><button id=mark onclick="bookmark()"></button></div></dialog>
+.lesson{background:#eff6ef;padding:17px;border-radius:15px;margin:15px 0}.lesson b{color:#135d52}.lesson button,.filters button{font-size:14px;padding:7px 11px;margin:5px 4px 0 0}.lesson p{margin-bottom:8px}section button small{font-size:12px}.drill{padding:16px 0 0}.drill b{font-size:19px}textarea{width:100%;display:block;font:inherit;background:#fffcf5;color:inherit;padding:12px;border-radius:12px;border:1px solid #ced9d1;margin:8px 0 16px}#result{overflow-wrap:anywhere}#result .row{margin-top:12px}.lesson button{white-space:normal;overflow-wrap:anywhere}#xvol{max-width:800px;margin:auto;line-height:1.75;color:#153e39;overflow-wrap:anywhere}#xvol button,#xvol select,#ximport button{background:#fff;color:#22574e;font:500 14px system-ui;border:1px solid #c9ddd4;border-radius:12px;cursor:pointer;padding:9px 10px;min-height:40px}#xvol .chosen,#ximport .chosen{background:#18594f;color:white}.ebar{display:flex;gap:5px;margin:6px 0}.ebar button{flex:1}.eswitch{position:sticky;top:0;padding:4px 0 8px;background:#f7f7f1;z-index:3}.ecard{background:white;border-radius:16px;padding:16px;margin-bottom:14px;scroll-margin-top:118px;box-shadow:0 2px 8px #24383109;border:1px solid #dce6dc}.eimg{overflow:auto;margin:10px -8px}.eimg img{width:100%;display:block;cursor:zoom-in}.eimg .wide{width:190%;max-width:none;cursor:zoom-out}.eans{padding:12px;background:#e6f4ed;border-radius:10px;font-weight:600;margin-top:8px}.estep{margin-top:16px}.estep b{font-size:14px;color:#98572c}#etime{float:right}#xvol select{max-width:46%}@media print{header,button,select,.eswitch,#ximport,details{display:none!important}.ecard{break-inside:avoid;box-shadow:none}.eimg .wide{width:100%}}
+</style>
+<header><div><strong><i>∫</i>　微积分手记</strong><label id=score></label><nav></nav></div></header><div style="margin:14px auto 0;width:min(1020px,92%)"><button onclick="choose()" id="import">导入本地课件</button> <small>选择配套的 calculus-materials.zip，无需解压。文件仅在本机读取，练习可直接使用。四卷解析请到「自测卷」导入。</small><input hidden type="file" id="input" onchange="loadPack(this.files[0])"></div><main></main><dialog><div class=row><b id=title></b><span id=timer></span><button onclick="dlg.close()">关闭 ×</button></div><div id=paper><img alt="课件原页" onclick="zoom()"></div><div class=row><button onclick="flip(-1)">上一页</button><select id=pg onchange="page(f,+this.value)"></select><button onclick="flip(1)">下一页</button><button onclick="zoom()">缩放</button><button id=mark onclick="bookmark()"></button></div></dialog>
 <script>
 const data={"64": ["换元法", 48, [6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 28, 29, 30, 33, 37, 38, 39, 40, 41, 42]], "39": ["曲率", 16, [6, 9, 13]], "45": ["导数的概念", 30, [2, 3, 10, 13, 14, 15, 17]], "63": ["不定积分", 26, [8, 9, 14, 16, 17, 18]], "35": ["泰勒", 23, [15, 17, 18]], "11": ["外-ZC2-Ans", 5, []], "68": ["习题课", 22, [5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 22]], "40": ["方程近似解", 16, [5, 11, 14]], "53": ["牛莱公式", 19, [6, 7, 9, 10, 11]], "31": ["习题课", 23, [4, 5, 11, 12, 13, 18, 20]], "56": ["习题课", 27, [2, 3, 4, 7, 8, 9, 10, 12, 13, 14, 15, 16, 18, 19, 20, 24, 27]], "33": ["中值定理", 25, [8, 11, 12, 16]], "29": ["连续性间断点", 14, []], "55": ["反常积分", 23, [6, 7, 8, 14, 15, 16]], "61": ["习题课", 10, [2, 4, 5, 7]], "36": ["单调性", 19, [3, 5, 8, 9, 10]], "8": ["内-ZC4-Ans", 4, []], "34": ["洛必塔", 29, [6, 7, 13, 14, 15, 17, 18, 19, 20, 21]], "50": ["习题课", 12, [3, 4, 5, 6, 8, 10]], "28": ["无穷小比较", 12, [4, 9, 10]], "58": ["元素法", 4, []], "41": ["习题课", 23, [5, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 20]], "4": ["内-ZC1-Ans", 6, []], "6": ["内-ZC2-Ans", 5, []], "10": ["外-ZC1-Ans", 6, []], "66": ["有理函数积分", 32, [6, 11, 12, 13, 14, 16, 18, 19, 20, 22, 23, 24]], "47": ["高阶导数", 20, [5, 6, 8, 9, 10, 13]], "54": ["换元分部", 20, [6, 7, 8, 9, 12, 13, 15]], "42": ["总-极限回顾", 25, []], "26": ["极限运算法则", 29, [6, 9, 13, 14, 15, 20, 21]], "5": ["内-ZC1-限时100分钟", 6, []], "24": ["函数的极限", 24, [6, 7, 8, 9, 15, 17, 19, 24]], "23": ["数列的极限_存在准则", 30, [9, 10, 11, 13, 19, 21]], "67": ["积分表", 6, [2, 3, 4, 5]], "25": ["无穷小无穷大", 9, []], "18": ["总复习", 30, [3, 4, 5, 6, 15, 16, 20]], "30": ["连续函数运算", 12, [5, 7, 8, 10]], "20": ["引言", 30, []], "13": ["外-ZC3-Q", 4, []], "12": ["外-ZC3-Ans", 4, []], "60": ["物理应用", 22, [3, 4, 5, 7, 10, 21]], "15": ["外-ZC4-Q", 3, []], "9": ["内-ZC4-Q", 4, []], "14": ["外-ZC4-Ans", 4, []], "21": ["连续函数性质", 10, [6, 7]], "22": ["映射与函数", 23, []], "38": ["图形", 12, [3, 5, 7]], "7": ["内-ZC3-Ans", 6, []], "37": ["极值与最值", 32, [7, 9, 12, 17, 19, 20, 21, 23, 30]], "65": ["分部", 23, [3, 4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 16, 18, 19, 20]], "59": ["几何应用", 42, [4, 5, 6, 7, 9, 10, 11, 16, 17, 18, 19, 22, 24, 27, 28, 30, 33]], "52": ["定积分", 30, [2, 3, 14, 22, 24]], "48": ["隐函数", 25, [4, 5, 7, 13, 14, 16, 18, 20]], "27": ["极限存在准则", 14, [5, 6, 10, 11]], "49": ["微分", 25, [10, 12, 14, 17, 18]], "46": ["求导法则", 33, [6, 9, 12, 21, 22, 23, 26, 27, 28]], "43": ["总-洛必达法则", 13, []]}
 </script><script>
@@ -81,7 +82,7 @@ const tips=['x → 0 时，sin x、tan x、ln(1+x)、eˣ−1 都与 x 等价。�
 function show(x,c=0,mode=0){group=c;modeNow=mode;nav(x);let next=Q.findIndex((q,i)=>S.a[i]!=1);if(next<0)next=0
 if(!x)m.innerHTML=`<div class=hero><svg viewBox="0 0 400 280"><defs><pattern id=g width=24 height=24 patternUnits=userSpaceOnUse><path d="M24 0H0V24" fill=none stroke="#ffffff25"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/><path d="M70 224 Q70 44 300 44 Q185 224 70 224" fill="#e8ce8220"/><path d="M70 224 Q70 44 300 44 Q185 224 70 224" fill="#78cbbb66"/><path d="M20 224H370M70 260V15" stroke="#ccc"/><path d="M70 224 Q70 44 300 44" fill="none" stroke="#ffda91" stroke-width="4"/><path d="M70 224 Q185 224 300 44" fill="none" stroke="#9fe5d3" stroke-width="4"/><g fill="white" font-size="21" font-family="Georgia" font-style="italic"><text x="36" y="248">0</text><text x="96" y="77">y = √x</text><text x="275" y="155">y = x²</text><text x="311" y="42">(1,1)</text></g><circle cx="300" cy="44" r="6" fill="#ffda91"/></svg><div><small>高等数学 · 上册　 /　期末复习</small><h1>从一道练习开始</h1><p>${names[Q[next][0]-1]} · ${Q[next][1]}<br>先在草稿纸上算，再核对步骤。</p>${btn('start('+next+')',count()?'继续练习　→':'开始练习　→')}</div></div>
 <div class=drill><b>大题专项</b><div class=filters>${btn("show(1,0,5)","计算题 · 49","go")}${btn("show(1,0,6)","证明题 · 11")}${btn("show(1,0,4)","全部大题")}</div></div><div class=row><h2>按章节复习</h2>${btn('page(18,2)','老师的总复习 ↗')}</div><div class=grid>${names.map((v,i)=>`<button class=box onclick="show(1,${i+1})"><span>↗</span><small>CH. 0${i+1}</small><b>${v}</b><small>${count(i+1)} / ${Q.filter(q=>q[0]==i+1).length} 题掌握 · ${ids[i].length} 份课件</small><progress value=${count(i+1)} max=${Q.filter(q=>q[0]==i+1).length}></progress></button>`).join('')}</div>${videos}`
-else if(x==3)m.innerHTML='<h2>期末自测卷</h2><p>内组 ZC1、ZC4 含试卷和答案，ZC2、ZC3 仅含答案。</p>'+btn('clock()','内 ZC1 · 开始 100 分钟计时','go')+' '+btn('stop()','结束计时')+'<section>'+[[5,4],[0,6],[0,7],[9,8]].map(([a,b])=>'<div class="row box"><b>'+data[b][0].split('-Ans')[0]+'</b><div>'+(a?btn('page('+a+',1)','试卷'):'仅答案　')+' '+btn('page('+b+',1)','答案')+'</div></div>').join('')+'</section>'
+else if(x==3){examHome()}
 else if(x==2)m.innerHTML='<h2>课件原页</h2><p>点标题从头读，点页码直达带例题编号的页面。点图片可放大、拖动。</p><input placeholder="搜索课件，如 换元" oninput="filter(this.value)"><div id=lib></div>'
 else {queue=Q.map((_,i)=>i).filter(i=>x==4?S.a[i]==-1:(!c||Q[i][0]==c)&&(mode==0||mode==1&&i<13||mode==2&&i>=13||mode==3&&!S.a[i]||mode==4&&i>=60||mode==5&&kind(i)=="计算题"||mode==6&&kind(i)=="证明题"||mode==7&&i<60));m.innerHTML='<h2>'+(x==4?'错题重练':names[c-1]||'全部练习')+'</h2>'+(x==1?'<div class=filters>'+['全部','课堂改编','新增练习','未做','本次新增','计算题','证明题','选择题'].map((v,r)=>btn('show(1,group,'+r+')',v,r==mode?'go':'')).join('')+'</div><p><small>共 '+queue.length+' 题 · 先看 PPT 导入，再独立作答</small></p>':'')+(c?'<p>'+tips[c-1]+'</p>'+btn('show(1)','全部题目'):'')+'<section>'+ (queue.map(i=>btn('quiz('+i+')',(S.a[i]==1?'✓ ':S.a[i]==-1?'重练 · ':'')+Q[i][1]+'<br><small>'+names[Q[i][0]-1]+' · '+(i<13?'课堂改编 · 选择题':kind(i))+'</small>')).join('')||(x==4?'暂时没有错题，答错的题会自动收进来。':'这个分类下没有待练题目。'))+'</section>'+(x==4?'<h2>收藏的课件页</h2><section>'+(Object.keys(S.b).map(src).join('')||'在课件里点「收藏」即可加入。')+'</section>':c?lib(c):videos)}
 if(x==2)filter('');m.innerHTML+='<footer><small>进度仅保存在当前浏览器。课堂改编题对应原题页，新增练习对应知识点参考页。</small></footer>'}
@@ -120,6 +121,7 @@ function choose(){if(pack&&confirm('清除这个浏览器保存的课件副本�
 function openDB(){try{let r=indexedDB.open('calculusBooks',1);r.onupgradeneeded=()=>r.result.createObjectStore('pack');r.onsuccess=()=>{db=r.result;let q=db.transaction('pack').objectStore('pack').get('book');q.onsuccess=()=>{if(q.result&&!pack){pack=q.result;syncLabel('课件已导入 · 清除')}}}}catch{}}
 openDB()
 async function loadPack(file){
+if(file&&/\.html?$/i.test(file.name))return loadExam(file)
 if(!file)return
 try{if(file.size!==PACKSIZE||await file.slice(0,4).text()!=='PK\x03\x04')throw Error()
 pack=file;syncLabel('课件已载入 · 本次有效')
@@ -128,4 +130,70 @@ if(pending){const [a,b]=pending;pending=null;page(a,b)}
 }catch{alert('请选择配套的 calculus-materials.zip，无需解压。原始老师资料包需先转换。');$('#input').value=''}}
 function renderLocal(i,j){let [start,len]=offsets[i+'-'+j];if(blobURL)URL.revokeObjectURL(blobURL);blobURL=URL.createObjectURL(pack.slice(start,start+len,'image/webp'));pic.src=blobURL}
 
+
+let sheets=null,vol=0,view=0,until=0
+const layout=[[6,9,6,2],[5,5,7,2,1],[6,7,7,1,1],[5,5,6,2,2]],starts=[0,23,43,65,85]
+const escExam=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function examName(i){
+ const a=layout[vol];let j=0
+ while(i>=a[j])i-=a[j++]
+ return '一二三四五'[j]+' · '+['填空','选择',vol?'计算':'解答',vol?'应用':'综合','证明'][j]+' '+(i+1)
+}
+function examTimer(){
+ const el=document.querySelector('#etime')
+ if(el)el.textContent=until?Math.max(0,Math.ceil((until-Date.now())/60000))+' 分钟剩余 · 结束计时':'计时 100 分钟'
+}
+setInterval(examTimer,1000)
+function examRead(v=vol,w=0,at=0){
+ if(vol!==v)until=0
+ vol=v;view=w
+ const entries=sheets.slice(starts[v],starts[v+1])
+ const controls=(arr,sel,fn)=>arr.map((a,i)=>'<button class="'+(i===sel?'chosen':'')+'" onclick="'+fn(i)+'">'+a+'</button>').join('')
+ const root=document.querySelector('#xvol')
+ root.innerHTML='<div class="ebar">'+controls(['ZC1','ZC2','ZC3','ZC4'],v,i=>'examRead('+i+')')+'</div><div class="eswitch"><div class="ebar">'+controls(['只看题目','核对答案','分步解析'],w,i=>'examRead(vol,'+i+',examPosition())')+'</div><select aria-label="按题号跳转" onchange="examJump(+this.value)">'+entries.map((_,i)=>'<option value="'+i+'">'+examName(i)+'</option>').join('')+'</select> <button id="etime" onclick="until=until?0:Date.now()+6000000;examTimer()"></button></div><p>内组 ZC'+(v+1)+'　/　'+entries.length+' 题　·　100 分　'+(w===1?'点题号查看步骤':'轻点题图可放大')+'</p>'+entries.map(([pic,ans,...steps],i)=>{
+ const link='<button onclick="examRead(vol,2,'+i+')">'+examName(i)+'</button>'
+ const label='<b>'+examName(i)+'</b>'
+ const img='<div class="eimg"><img src="data:image/webp;base64,'+pic+'" alt="'+examName(i)+' 原题" onclick="this.classList.toggle(\'wide\')"></div>'
+ const answer='<div class="eans">'+escExam(ans)+'</div>'
+ const solve=()=>steps.map((s,j)=>'<div class="estep"><b>'+String(j+1).padStart(2,'0')+'　'+escExam(s.slice(0,s.indexOf(':')))+'</b><div>'+escExam(s.slice(s.indexOf(':')+1))+'</div></div>').join('')
+ return '<div class="ecard" id="eq'+i+'">'+(w===1?link+answer:label+img+(w===2?answer+solve():'<button onclick="examRead(vol,1,'+i+')">核对本题</button> <button onclick="examRead(vol,2,'+i+')">查看步骤</button>'))+'</div>'
+ }).join('')
+ examTimer()
+ if(at)examJump(at);else root.scrollIntoView()
+}
+function examJump(i){document.querySelector('#xvol select').value=i;document.querySelector('#eq'+i).scrollIntoView()}
+function examPosition(){return Math.max(0,Array.from(document.querySelectorAll('.ecard')).findIndex(e=>e.getBoundingClientRect().bottom>130))}
+
+function examHome(){
+ m.innerHTML='<h2>期末自测卷</h2><div id="ximport">'+(sheets?'<small>已载入 4 套内组卷 · 85 题　</small><button onclick="forgetExam()">清除本机解析</button>':'<p>内组 ZC1–ZC4 · 85 题<br>选择「高数四卷解析.html」，一次导入题目、答案和逐步讲解。文件只在本机读取。</p><input hidden id="efile" type="file" onchange="loadExam(this.files[0])"><button class="chosen" onclick="document.querySelector(\'#efile\').click()">导入四卷解析</button>')+'</div><div id="xvol"></div><details><summary>查看旧课件包中的原卷与原参考答案</summary><p>使用 calculus-materials.zip，原参考答案可能有误，请以核算过程为准。</p>'+layout.map((a,i)=>'<p>ZC'+(i+1)+'　<button onclick="oldExam('+i+',0)">试卷</button> <button onclick="oldExam('+i+',1)">原答案</button></p>').join('')+'<div id="oldPages"></div></details>'
+ if(sheets){examRead();scrollTo(0,0)}
+}
+let oldURLs=[]
+function oldExam(v,ans){
+ if(!pack){$('#input').click();return}
+ oldURLs.forEach(x=>URL.revokeObjectURL(x));oldURLs=[]
+ const [id,a,b]=[[[5,1,6],[4,1,6]],[[6,1,2],[6,3,5]],[[7,1,3],[7,3,6]],[[9,1,4],[8,1,4]]][v][ans]
+ let html=''
+ for(let p=a;p<=b;p++){
+ const [start,len]=offsets[id+'-'+p],u=URL.createObjectURL(pack.slice(start,start+len,'image/webp'));oldURLs.push(u)
+ const cut=id===7&&p===3
+ html+='<div style="overflow:hidden;'+(cut?'aspect-ratio:727/'+(ans?328:495):'')+'"><img style="'+(cut&&ans?'margin-top:-96.28%':'')+'" src="'+u+'"></div>'
+ }
+ $('#oldPages').innerHTML='<h3>ZC'+(v+1)+(ans?' 原答案':' 试卷')+'</h3>'+html
+ $('#oldPages').scrollIntoView()
+}
+function forgetExam(){if(!confirm('清除浏览器保存的四卷解析？本地文件会保留。'))return;sheets=null;until=0;try{localStorage.removeItem('exam85')}catch{}examHome()}
+async function loadExam(file){
+ if(!file)return
+ try{
+ if(file.size>5000000)throw Error()
+ const src=await file.text(),key='<script type="application/json" id="math85">',i=src.indexOf(key)
+ if(i<0)throw Error()
+ const raw=src.slice(i+key.length,src.indexOf('</scr'+'ipt>',i)),arr=JSON.parse(raw)
+ if(!Array.isArray(arr)||arr.length!==85||!arr.every(r=>Array.isArray(r)&&r.length>=4&&r.every(x=>typeof x==='string')&&/^[a-zA-Z0-9+/=]+$/.test(r[0])))throw Error()
+ sheets=arr;try{localStorage.exam85=raw}catch{alert('本次已载入。浏览器空间不足，下次需重新导入。')}
+ if(t===3)examHome();else show(3)
+ }catch{alert('请选择完整的「高数四卷解析.html」。')}
+}
+try{if(localStorage.exam85)sheets=JSON.parse(localStorage.exam85)}catch{}
 </script></html>
