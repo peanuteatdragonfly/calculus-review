@@ -5,6 +5,13 @@
 .lesson{background:#e7f8f5;padding:17px;border-radius:15px;margin:15px 0}.lesson b{color:#287570}.lesson button,.filters button{font-size:14px;padding:7px 11px;margin:5px 4px 0 0}.lesson p{margin-bottom:8px}section button small{font-size:12px}.drill{padding:16px 0 0}.drill b{font-size:19px}textarea{width:100%;display:block;font:inherit;background:#fffefd;color:inherit;padding:12px;border-radius:12px;border:1px solid #d8e7e3;margin:8px 0 16px}#result{overflow-wrap:anywhere}#result .row{margin-top:12px}.lesson button{white-space:normal;overflow-wrap:anywhere}#xvol{max-width:800px;margin:auto;line-height:1.75;color:#705746;overflow-wrap:anywhere}#xvol button,#xvol select,#ximport button{background:#fff;color:#287570;font:500 14px system-ui;border:1px solid #d8e7e3;border-radius:12px;cursor:pointer;padding:9px 10px;min-height:40px}#xvol .chosen,#ximport .chosen{background:#31736d;color:white}.ebar{display:flex;gap:5px;margin:6px 0}.ebar button{flex:1}.eswitch{position:sticky;top:0;padding:4px 0 8px;background:#f7f9f8;z-index:3}.ecard{background:white;border-radius:16px;padding:16px;margin-bottom:14px;scroll-margin-top:118px;box-shadow:0 2px 8px #24383109;border:1px solid #d8e7e3}.eimg{overflow:auto;margin:10px -8px}.eimg img{width:100%;display:block;cursor:zoom-in}.eimg .wide{width:190%;max-width:none;cursor:zoom-out}.eans{padding:12px;background:#c9efe8;border-radius:10px;font-weight:600;margin-top:8px}.estep{margin-top:16px}.estep b{font-size:14px;color:#795945}#etime{float:right}#xvol select{max-width:46%}@media print{header,button,select,.eswitch,#ximport,details{display:none!important}.ecard{break-inside:avoid;box-shadow:none}.eimg .wide{width:100%}}
 
 :root{accent-color:#31736d}::selection{background:#bceae5;color:#503b30}h2,header b{color:#287570} :focus-visible{outline-color:#31736d}
+
+#xvol .hintBox,#examGuide{background:#e7f8f5;color:#705746;margin:12px 0;padding:12px 14px;border-radius:14px;overflow-wrap:anywhere}
+#examGuide h3{font-size:16px;margin:16px 0 6px}
+#examGuide details,#xvol .hintStep{background:#fffefd;border:1px solid #d8e7e3;padding:10px 12px;margin:8px 0;border-radius:12px}
+#examGuide summary,#xvol .hintBox summary{color:#287570;cursor:pointer;font-weight:650;line-height:1.6}
+#examGuide p,#xvol .hintBox p{margin:8px 0 4px;line-height:1.8}
+#xvol .hintBox>button{width:100%;text-align:left}
 </style>
 <header><div><strong><i>∫</i>　微积分手记</strong><label id=score></label><nav></nav></div></header><div style="margin:14px auto 0;width:min(1020px,92%)"><button onclick="choose()" id="import">导入本地课件</button> <small>选择配套的 calculus-materials.zip，无需解压。文件仅在本机读取，练习可直接使用。四卷解析请到「自测卷」导入。</small><input hidden type="file" id="input" onchange="loadPack(this.files[0])"></div><main></main><dialog><div class=row><b id=title></b><span id=timer></span><button onclick="dlg.close()">关闭 ×</button></div><div id=paper><img alt="课件原页" onclick="zoom()"></div><div class=row><button onclick="flip(-1)">上一页</button><select id=pg onchange="page(f,+this.value)"></select><button onclick="flip(1)">下一页</button><button onclick="zoom()">缩放</button><button id=mark onclick="bookmark()"></button></div></dialog>
 <script>
@@ -146,6 +153,133 @@ function examTimer(){
  if(el)el.textContent=until?Math.max(0,Math.ceil((until-Date.now())/60000))+' 分钟剩余 · 结束计时':'计时 100 分钟'
 }
 setInterval(examTimer,1000)
+const examClues=`部分分式积分|分母是平方差。拆成两个一次因子后，能否分别凑出对数？|先写 1/(x²−1)=A/(x−1)+B/(x+1)，通分后比较系数。
+多因子乘积求导|代入指定点时，哪个因子会变成零？把它单独拿出来。|记其余因子的乘积为 g(x)，写 f′(x)=g(x)+(x−1)g′(x)，再代入。
+奇偶性与高阶导数|阶数很大，求值点又是原点。先看对称性，别逐次求导。|把式中每个 x 换成 −x，比较 f(−x) 和 f(x)，再判断阶数的奇偶。
+函数的微分|看清求的是 dy 还是 Δy。前者只要当地斜率和水平增量。|先写 dy=f′(2)·0.02，再求立方函数的导数。
+变上限积分与条件核对|先检查积分区间缩成一点时等式还成立吗？求导会丢掉常数。|先令 x=e，左边写成 ∫ₑᵉ … dt，右边也代入 e。分清原题与可能的笔误。
+无穷区间上的积分|分母含一次因子和二次因子。拆完后，对数项要合并再取极限。|先把上限换成 R，设被积式为 A/(1+u)+(Bu+C)/(1+u²)。
+裂项求和与指数极限|先算括号里的和。相邻两项能不能互相抵消？|把第 k 项写成 1/k−1/(k+1)，列出头两项和末项。
+极限的直观含义|把诗句里逐渐变化的景象换成一个能测量的量。|设距离为 d、帆高为 H，想象 d 越来越大时，视角 arctan(H/d) 怎样变化。
+命题判断与反例|想推翻一个“必然成立”的说法，只要找到一个反例。|画两条平行但不重合的直线，分别比较它们的函数值和斜率。
+换元与原函数|寻找 f 括号里的整体。它的导数和外面的因子差什么？|设 u=e⁻ˣ，写 du=−e⁻ˣdx。先把负号挪到积分号外。
+单侧导数|绝对值在零点附近要分左右。直接套求导公式容易漏掉一侧。|先写 [f(h)−f(0)]/h，再分别考虑 h>0 和 h<0 时的 ∣sin h∣。
+数列极限的定义|数列项最终靠近非零的极限，想控制绝对值就先估计距离。|取 ε=∣a∣，写出充分大时 ∣aₙ−2a∣<ε，再用反三角不等式。
+无穷小的阶|比较差式中两项谁趋零更快，尤其注意根号对应的幂次。|整体除以 x，先估计 tan(∛(x⁴))/x 的绝对值。
+反常积分判敛|先圈出端点分母为零的选项。零点附近的幂次决定能否积出有限值。|把可疑项写成 ∫δ¹ x⁻ᵖ dx，令 δ→0⁺，特别留意 p=1 这个分界。
+极限保号与局部极值|商的极限小于零。分母的符号能否帮你判断分子？|先写出 x₀ 附近且 x≠x₀ 时商小于零，再比较 f(x) 与 f(x₀)。
+由导数和几何条件求函数|把拐点、驻点和过指定点分别翻译成不同阶的等式。|先把 f′ 积分并保留常数 C，再列 f″(2)=0 和 f′(1)=0，最后检查变号。
+隐函数与参数求导|① y 藏在式子里，求导要带 y′。② x、y 都由 t 给出，就分别对 t 求导。|① 左边先写 (x+yy′)/(x²+y²)。② 先求 dx/dt 和 dy/dt，再作比，检查分母。
+间断点与高阶导数|① 约分前先记住禁取点。② 把分式拆成常数和负次幂。|① 分母分解成 (x−1)(x−2)。② 先写成 2(1+x)⁻¹−1，再求前两阶找规律。
+平面面积与弧长|① 两条边界都方便写成 x 关于 y 的式子。② 弧长只需要 y′。|① 令 y²/2=y+4 找交点。② 写 ds=√(1+y′²)dx，用变上限积分求 y′。
+夹逼与有理化|① n 次根号里有多个 n 次幂，找最大底数。② 分母有根式差，找共轭。|① 用最大项与它的 4 倍夹住和。② 分子分母同乘两根式之和，暂时别代零。
+凑微分与对称积分|① 分母求导后比分子多了什么？② 在对称区间上先分奇偶。|① 把分子 1 写成 eˣ−(eˣ−1)。② 展开乘积，分别判断 sec³x·sin x 和 x sin x 的奇偶。
+阶乘放缩证明|目标若含 1/n，先乘 n，再看剩下的量能否用常数压住。|令 bₙ=n·2ⁿ/n!，求 bₙ₊₁/bₙ，从 n=2 开始比较。
+介值定理证明|已知多个函数值的和，目标是某一点的函数值。平均数落在哪里？|先把等式除以项数 n，写出最小值≤平均值≤最大值，再找连续的区间。
+隐函数微分|等式中有 x 也有 y，先对两边取微分，把带 dy 的放一起。|写 d(sin y)=cos y dy，常数的微分为零，再逐项代入。
+数列求和与夹逼|分母里的 √k 一直变，但每一项都有共同的上下界。|先写 1≤√k≤√n，加 n 后取倒数，注意不等号方向。
+麦克劳林展开|外面已有一个 x，它会把每一项都升一次。|把 eˣ 写到二次项 1+x+x²/2+o(x²)，先不要忘记括号外的 x。
+凹凸性|凹凸看二阶导数的正负，不用解原函数的零点。|先写 y′=4(x+1)³+eˣ，再求一次导数，观察各项能否为负。
+两曲线围成的面积|先画第一象限的两条曲线。竖着切时谁在上方？|联立得到 x=x⁴，找实交点，再在两点之间取一个 x 比较 √x 与 x²。
+等价无穷小辨析|等价要求比值趋于 1，只有同阶还不够。|给每个选项写出最低次项。遇到 1−cos x 先改写为 2sin²(x/2)。
+中值定理与单调性|两点函数值之差像割线斜率。二阶导数能告诉你切线斜率怎样变化。|在 [0,1] 写 f(1)−f(0)=f′(ξ)，再由 f″ 的符号比较三个位置的 f′。
+可去间断点|能补一个值修好的前提是两侧趋向同一个有限数。|先找能约掉的零因子，把 x²−9 写成 (x−3)(x+3)，只在 x≠3 时约分。
+参数曲线弧长|长度要合并横向和纵向变化。别把斜率公式用到这里。|先分别求 x′(θ)、y′(θ)，写 ds=√(x′²+y′²)dθ，留意半角的符号。
+充分条件与必要条件|把两个方向分开检查。一个跳跃点一定让面积不存在吗？|先写“闭区间连续 ⇒ 可积”，再画一个在区间中点跳跃的阶梯函数检验逆向。
+反三角函数积分|单独的反三角函数可看成乘了 1，求导能去掉反三角符号。|取 u=arcsin x，dv=dx，在 ∫u dv=uv−∫v du 中先填入 v=x。
+根式差的极限|两个根号都趋于 1，直接代入会相消，先让根号差消失。|分子分母同乘两根式之和，接着把 tan x 写成 sin x/cos x。
+参数方程二阶导数|第一次求斜率，第二次要对 x 求导，不能只对 t 求导。|记 c=cos t、s=sin t，先写 x′=eᵗ(c−s)、y′=eᵗ(s+c)，再取比值。
+拆分分子凑微分|分母与它的导数刚好可以组合出分子。|令 u=sin x+cos x，计算 u+u′，再用它表示 cos x。
+变上限积分的极限|先把不含积分变量的因子提出。剩下的积分是否正好除以区间长度？|令 h=x²，把与 t 无关的指数因子放在外面，整理成 (1/h)∫₀ʰ g(t)dt。
+过已知点作切线|给出的点可能在切线上，却不在曲线上。另设切点。|设切点为 (u,1/u²)，用 f′(u) 写点斜式，再代入已知点。
+含参数反常积分|零点是问题所在。幂函数积分公式在哪个参数值失效？|把下限暂时换成 δ>0，分 q=1 和 q≠1 写原函数，最后令 δ→0⁺。
+抽水做功|水层深浅不同，提升距离也不同。先只看一薄层。|从桶口向下量 x，厚度取 dx，先写 dV=πr²dx；这一层需升高 x。
+圆柱用料最省|体积固定时，半径和高度不能独立变化。先数清有几个底面。|按有盖圆柱写 V=πr²h 和 S=2πr²+2πrh，先用 V 和 r 表示 h。
+零点存在与唯一性|存在靠函数值跨过目标，唯一靠严格单调。先看两个积分的导数。|求出 F′(x)=f(x)+1/f(x)，利用 f(x)>0 比较它与 2，再查端点。
+极坐标围成的面积|出现 r 和 cos θ，可以试着把曲线认成一个熟悉的图形。|等式两边乘 r，把 r² 换成 x²+y²，把 r cos θ 换成 x，再配方。
+乘积的微分|x 和 y 都会变，乘积取微分要有两项。|先写 d(xy²)=y²dx+x d(y²)，再用 d(y²)=2y dy。
+三角函数展开|平方可以用倍角公式消掉，这样只展开一次就够了。|先写 sin²x=(1−cos 2x)/2，接着把 2x 整体代入余弦展开式。
+定积分换元|根号里面求导会出现外面的 x，换元后还要换上下限。|设 u=1−x²，写 du=−2x dx，先把上限取成 b<1，最后让 b→1⁻。
+区间最大值|先找驻点，再结合导数变号和端点判断，别把驻点自动当最大值。|写 y′=1−2sin x，列出区间内满足 sin x=1/2 的点。
+定积分定义求极限|从求和式里找小区间宽度 1/n 和取样点 k/n。|把分母提出 n²，尝试整理成 (1/n)·1/[1+(k/n)²]，再看 k 的范围。
+分段函数的连续性|震荡项有个越来越小的系数。先算左右极限，再与点值比较。|左侧用 ∣x sin(1/x)∣≤∣x∣，把 cos x 单独处理。
+指数函数等价量|两个指数项都趋于 1。拆开后可以分别匹配基本极限。|写成 (2ˣ−1)+(3ˣ−1)，整体除以 x，回忆 (aˣ−1)/x 的极限。
+根式反常积分|根号内是 x²−1，想找一个平方减一仍为平方的恒等式。|先截去两个异常端点。令 x=sec θ，0<θ<π/2，写 dx=sec θ tan θ dθ。
+二阶导数判极值|已知的是附近的极限，先看连续性是否允许把它当作点值。|先写 f″(0)=limₓ→₀ f″(x)，然后核对 f′(0) 是否为零。
+积分定义的曲线弧长|根号内须非负。先找从给定起点出发的连续实值区间。|由 cos x≥0 确定区间，再写 y′=√(cos x)，代入 ds=√(1+y′²)dx。
+拐点求参数|拐点给出两条信息，点在曲线上，且此多项式的二阶导数在那里为零。|先把 (1,3) 代回，列 a+b=3，再求二阶导数。解完记得验证变号。
+指数与多项式乘积求导|两个因子都随 x 变化，指数里还有负号。|先写 2⁻ˣ=e^(−x ln 2)，用乘积法则求一阶导，再把指数因子提出。
+幂指型极限|底数趋于 1，指数变得很大。取对数可把指数移到前面。|令 u=1/x，写出原正表达式的对数 ln(cos u)/u²，再找 cos u−1 的等价量。
+参数方程求导|先把斜率化简到最短，再求二阶。每次对 x 求导都要转换变量。|先写 dx/dt=2t/(1+t²)，dy/dt=1−1/(1+t²)，在 t≠0 时相除。
+分部积分与凑微分|单独的 x 求导会变简单，剩下的分式像某个倒数的导数。|先算 d[1/(1+eˣ)]，对照符号，再取 u=x，把其余部分作为 dv。
+根式定积分|同一个 √x 出现多次，整体换掉可得到有理分式。|设 t=√x，写 x=t²、dx=2t dt，把上下限改为 0 和 2。
+切线与数列极限|先从切线取得横截距，再看它的 n 次幂。|在 (1,1) 用点斜式写 y−1=n(x−1)，令 y=0 得到横截距的表达式。
+对称区间积分|题设同时给出 f(x) 和 f(−x) 的关系，试着造出另一份积分。|把原积分记为 I，作 x=−u，利用 sin²(−u)=sin²u，将两份 I 相加。
+含参积分求导|把参数移到积分上限，就能用变上限公式。先排除不能相除的值。|当 x≠0 时令 u=tx，写 F(x)=(1/x)∫₀ˣ f(u)du；x=0 单独用定义。
+旋转体体积与最值|横截面是圆环。外半径可能在某个交点换成另一条曲线。|先解 ax=x²，在交点两侧比较 ax 和 x²，再分别列 π(外半径²−内半径²)。
+两个中值定理联用|要得到两个不同中间点，可以让同一个函数增量有两种表示。|先写 f(b)−f(a)=(b−a)f′(ξ)，再对 f(x) 和 eˣ 应用柯西中值定理。
+多项式之比的极限|分子分母都很大，先找最高次幂。|上下同除 n³，把每一项都写成常数或 1/n 的幂。
+连续、可导与可微|先区分一元函数里的三个概念，再逐个检验箭头能否反向。|写出可微的定义 Δy=AΔx+o(Δx)，试着除以 Δx；逆向判断可用 ∣x∣ 在原点检验。
+三角函数求和极限|项数也在增加，替换每一项后要保证总误差趋零。|令 uₖ=1/(n+k)，用 ∣sin uₖ−uₖ∣≤uₖ³/6 估计总误差，再把 Σuₖ 写成黎曼和。
+隐函数在指定点求导|只给了 x 的值，先补齐点的另一坐标。|先令 x=0 解 eʸ=e，再对原等式求导，注意 (xy)′=y+xy′。
+椭圆面积|利用对称性，只算第一象限。看能否缩放成单位圆。|先写 S=4∫₀ᵃ b√(1−x²/a²)dx，然后令 u=x/a。
+数列极限与保序|“充分大的 n”和“所有 n”差别很大，试着改动第一项。|由 bₙ→1，取 ε=1/2，得到最终 bₙ>1/2，再结合 cₙ 的符号比较乘积。
+间断点分类|两侧的表达式不同，要分别求极限，不能直接代 0。|左侧夹住 x sin(1/x)，右侧把 ln(1+x)/x 单独拿出来。
+无穷小阶数比较|若相减时一次项抵消，就要再往后展开。|先写 sin x=x−x³/6+o(x³)，cos x=1−x²/2+o(x²)，再算差。
+原函数与微分的关系|看清求导和积分的先后顺序，检查任意常数会不会消失。|设 F′=f，把 ∫f(x)dx 先写成 F(x)+C，再按选项顺序运算。
+区间内部的反常积分|积分区间中间也可能有奇点，不能直接把两个端点代入原函数。|在 x=0 处分成两段，先考察右侧 ∫δ¹ x⁻²dx 在 δ→0⁺ 时是否有限。
+乘积极限与泰勒展开|① 分离熟悉的基本极限。② 相减使一次项消失，展开要多留两阶。|① 把 sin x/x 单独圈出。② 写 tan x=x+x³/3+o(x³)，再展开 sin x。
+参数方程的一阶与二阶导数|① 求斜率时作比。② 求二阶时还要再除一次 dx/dt。|先分别求 ln(1+t²) 和 t−arctan t 对 t 的导数。记下 d/dx=(1/x′(t))d/dt，留意 t=0。
+极值与闭区间最值|局部看导数变号，闭区间还要比较端点，先列两份候选点。|先解 3x²−6x−9=0，画符号表。求区间最值时去掉区间外的根并加上端点。
+拆项与根式换元|① 分母是单项式，可逐项相除。② 用一个字母统一根号和 x。|① 展开 (x+1)³，每项除以 x²。② 令 t=√x，写 dx=2t dt。
+循环分部积分与三角换元|① 指数乘三角函数，分部两次会出现原积分。② 根号内是常数减平方。|① 记原积分为 I，取 u=cos x、dv=e^(2x)dx。② 令 x=2sin θ，并换上下限。
+用导数定义求极限|函数的自变量趋于 1，把它写成 1 加一个很小的增量。|令 h=sin²x+cos x−1，利用 f(1)=0，尝试凑出 [f(1+h)−f(1)]/h。
+曲线与横轴围成的面积|面积要非负。图像穿过横轴时通常需要分段。|先把多项式写成 −x(x−2)(x+1)，标出所有零点，再从每段取一点判断正负。
+极坐标曲线弧长|给的是极径和角度，先选覆盖一周的区间，再用极坐标弧长元。|先求 ρ′(θ)，写 ds=√(ρ²+ρ′²)dθ。半角化简时记住 √(u²)=∣u∣。
+构造函数与罗尔定理|目标移项后同时有 f′ 和 f，像两个函数乘积的导数。|先展开 [e^(−αx)f(x)]′，比较括号内的项与待证式，再检查两端函数值。
+变上限积分与分部积分|积分套积分，先把内层当成一个函数，求导就能去掉一重积分。|记 H(t)=∫₀ᵗ f(u)du，写 H′(t)=f(t)。外层取 u=H(t)、dv=dt。`.split('\n').map(row=>row.split('|'))
+const examPatterns=`极限|根式相减且趋于零|乘共轭，先消掉根号差。|34
+极限|相减后最低次项抵消|展开到第一个没有被抵消的幂次。|75
+极限|底数趋于 1，指数趋于无穷|先取对数，把幂变成乘积。|56
+极限|n 项求和，出现 k/n|找 1/n 作为小区间宽度，尝试写成定积分。|48
+极限|每项有共同的上下界|把不等式相加，看两端是否同趋一个数。|24
+导数|绝对值、分段点处求导|从差商入手，分左、右检查。|10
+导数|求很高阶导数在 0 的值|先看奇偶性，再想展开式里对应项的系数。|2
+导数|参数曲线求斜率|用 (dy/dt)/(dx/dt)，先检查分母是否为零。|57
+导数|闭区间上求最值|列驻点、不可导点和端点，比较函数值。|77
+积分|内层函数和它的导数一起出现|把内层记作 u，检查外面差的常数。|9
+积分|分子次数低，分母能因式分解|尝试拆成几个简单分式再积。|0
+积分|反三角函数单独出现|补一个因子 1，分部积分让反三角函数求导。|33
+积分|区间对称且给出 f(−x)|换 x 为 −x，将两次积分相加。|61
+积分|端点或区间内有奇点|先分段，再用单侧极限逐段判断收敛。|74
+应用|参数曲线求长度|用 √[(dx/dt)²+(dy/dt)²] 作被积函数。|31
+应用|两条曲线围成面积|先找交点，再选上减下或右减左。|27
+应用|旋转体的内外半径会交换|在交点分段，用外圆面积减内圆面积。|63
+证明|要证明函数能取到某个值|找到夹住目标的两个函数值，再查连续性。|22
+证明|待证式中同时有 f′ 和常数倍的 f|尝试乘指数函数，把式子凑成一个导数。|83
+证明|证明存在且唯一|用介值定理证存在，用严格单调证至多一个。|42`.split('\n').map(row=>row.split('|'))
+function examGuide(){
+ const groups=[...new Set(examPatterns.map(r=>r[0]))]
+ return '<details id="examGuide"><summary>看到什么，想到什么</summary><p>先看题目特征，想好第一步，再展开对照。</p>'+groups.map(group=>'<h3>'+group+'</h3>'+examPatterns.filter(r=>r[0]===group).map(([,cue,method,id])=>{
+ const k=Number(id),v=starts.findIndex(n=>n>k)-1
+ return '<details><summary>'+cue+'</summary><p>'+method+'</p>'+(sheets?'<button onclick="guidePractice('+k+')">练一题 · ZC'+(v+1)+' 第 '+(k-starts[v]+1)+' 题 →</button>':'<small>导入四卷解析后可直接跳到例题</small>')+'</details>'
+ }).join('')).join('')+'</details>'
+}
+function guidePractice(k){
+ const v=starts.findIndex(n=>n>k)-1
+ document.getElementById('examGuide').open=false
+ if(v!==vol||view!==0)examRead(v,0)
+ examJump(k-starts[v])
+}
+function hintBox(k){
+ return '<details class="hintBox"><summary>思路引导</summary>'+examClues[k].map((line,j)=>'<details class="hintStep"><summary>'+['1　考什么','2　怎么看出来','3　第一步怎么写'][j]+'</summary><p>'+escExam(line)+'</p></details>').join('')+'<button type="button" onclick="openExamSolution(this)">4　完整解析</button></details>'
+}
+function openExamSolution(btn){
+ const c=btn.closest('.ecard'),b=c.querySelector('button[data-mode="2"]')
+ if(b.getAttribute('aria-expanded')!=='true')b.click()
+ b.focus({preventScroll:true})
+ b.scrollIntoView({block:'center'})
+}
 function toggleExamItem(btn){
  const card=btn.closest('.ecard')
  const panel=document.getElementById(btn.getAttribute('aria-controls'))
@@ -165,14 +299,14 @@ function examRead(v=vol,w=0,at=0){
  const entries=sheets.slice(starts[v],starts[v+1])
  const controls=(arr,sel,fn)=>arr.map((a,i)=>'<button class="'+(i===sel?'chosen':'')+'" onclick="'+fn(i)+'">'+a+'</button>').join('')
  const root=document.querySelector('#xvol')
- root.innerHTML='<div class="ebar">'+controls(['ZC1','ZC2','ZC3','ZC4'],v,i=>'examRead('+i+')')+'</div><div class="eswitch"><div class="ebar">'+controls(['逐题自测','整卷答案','整卷解析'],w,i=>'examRead(vol,'+i+',examPosition())')+'</div><select aria-label="按题号跳转" onchange="examJump(+this.value)">'+entries.map((_,i)=>'<option value="'+i+'">'+examName(i)+'</option>').join('')+'</select> <button id="etime" onclick="until=until?0:Date.now()+6000000;examTimer()"></button></div><p>内组 ZC'+(v+1)+'　/　'+entries.length+' 题　·　100 分　'+(w===1?'点题号展开本题步骤':w===0?'点本题按钮展开，再点收起':'轻点题图可放大')+'</p>'+entries.map(([pic,ans,...steps],i)=>{
+ root.innerHTML='<div class="ebar">'+controls(['ZC1','ZC2','ZC3','ZC4'],v,i=>'examRead('+i+')')+'</div><div class="eswitch"><div class="ebar">'+controls(['逐题自测','整卷答案','整卷解析'],w,i=>'examRead(vol,'+i+',examPosition())')+'</div><select aria-label="按题号跳转" onchange="examJump(+this.value)">'+entries.map((_,i)=>'<option value="'+i+'">'+examName(i)+'</option>').join('')+'</select> <button id="etime" onclick="until=until?0:Date.now()+6000000;examTimer()"></button></div><p>内组 ZC'+(v+1)+'　/　'+entries.length+' 题　·　100 分　'+(w===1?'点题号展开本题步骤':w===0?'卡住时，先打开「思路引导」':'轻点题图可放大')+'</p>'+entries.map(([pic,ans,...steps],i)=>{
  const toggle=(mode,title)=>'<button type="button" aria-expanded="false" aria-controls="explain'+i+'" data-mode="'+mode+'" onclick="toggleExamItem(this)">'+title+'</button>'
  const label='<b>'+examName(i)+'</b>'
  const img='<div class="eimg"><img src="data:image/webp;base64,'+pic+'" alt="'+examName(i)+' 原题" onclick="this.classList.toggle(\'wide\')"></div>'
  const answer='<div class="eans">'+escExam(ans)+'</div>'
  const solution=steps.map((s,j)=>'<div class="estep"><b>'+String(j+1).padStart(2,'0')+'　'+escExam(s.slice(0,s.indexOf(':')))+'</b><div>'+escExam(s.slice(s.indexOf(':')+1))+'</div></div>').join('')
  const panel='<div id="explain'+i+'" hidden>'+(w===0?answer:'')+'<div class="esteps">'+solution+'</div></div>'
- const body=w===1?toggle(2,examName(i)+' · 步骤')+answer+panel:label+img+(w===2?answer+solution:toggle(1,'核对本题')+' '+toggle(2,'查看步骤')+panel)
+ const body=w===1?toggle(2,examName(i)+' · 步骤')+answer+panel:label+img+(w===2?answer+solution:hintBox(starts[v]+i)+toggle(1,'核对本题')+' '+toggle(2,'查看步骤')+panel)
  return '<div class="ecard" id="eq'+i+'">'+body+'</div>'
  }).join('')
  examTimer()
@@ -182,7 +316,7 @@ function examJump(i){document.querySelector('#xvol select').value=i;document.que
 function examPosition(){return Math.max(0,Array.from(document.querySelectorAll('.ecard')).findIndex(e=>e.getBoundingClientRect().bottom>130))}
 
 function examHome(){
- m.innerHTML='<h2>期末自测卷</h2><div id="ximport">'+(sheets?'<small>已载入 4 套内组卷 · 85 题　</small><button onclick="forgetExam()">清除本机解析</button>':'<p>内组 ZC1–ZC4 · 85 题<br>选择「高数四卷解析.html」，一次导入题目、答案和逐步讲解。文件只在本机读取。</p><input hidden id="efile" type="file" onchange="loadExam(this.files[0])"><button class="chosen" onclick="document.querySelector(\'#efile\').click()">导入四卷解析</button>')+'</div><div id="xvol"></div><details><summary>查看旧课件包中的原卷与原参考答案</summary><p>使用 calculus-materials.zip，原参考答案可能有误，请以核算过程为准。</p>'+layout.map((a,i)=>'<p>ZC'+(i+1)+'　<button onclick="oldExam('+i+',0)">试卷</button> <button onclick="oldExam('+i+',1)">原答案</button></p>').join('')+'<div id="oldPages"></div></details>'
+ m.innerHTML='<h2>期末自测卷</h2><div id="ximport">'+(sheets?'<small>已载入 4 套内组卷 · 85 题　</small><button onclick="forgetExam()">清除本机解析</button>':'<p>内组 ZC1–ZC4 · 85 题<br>选择「高数四卷解析.html」，一次导入题目、答案和逐步讲解。文件只在本机读取。</p><input hidden id="efile" type="file" onchange="loadExam(this.files[0])"><button class="chosen" onclick="document.querySelector(\'#efile\').click()">导入四卷解析</button>')+'</div>'+examGuide()+'<div id="xvol"></div><details><summary>查看旧课件包中的原卷与原参考答案</summary><p>使用 calculus-materials.zip，原参考答案可能有误，请以核算过程为准。</p>'+layout.map((a,i)=>'<p>ZC'+(i+1)+'　<button onclick="oldExam('+i+',0)">试卷</button> <button onclick="oldExam('+i+',1)">原答案</button></p>').join('')+'<div id="oldPages"></div></details>'
  if(sheets){examRead();scrollTo(0,0)}
 }
 let oldURLs=[]
