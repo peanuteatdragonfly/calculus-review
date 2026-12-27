@@ -146,19 +146,34 @@ function examTimer(){
  if(el)el.textContent=until?Math.max(0,Math.ceil((until-Date.now())/60000))+' 分钟剩余 · 结束计时':'计时 100 分钟'
 }
 setInterval(examTimer,1000)
+function toggleExamItem(btn){
+ const card=btn.closest('.ecard')
+ const panel=document.getElementById(btn.getAttribute('aria-controls'))
+ const open=btn.getAttribute('aria-expanded')!=='true'
+ for(const other of card.querySelectorAll('button[data-mode]')){
+  const active=open&&other===btn
+  other.setAttribute('aria-expanded',String(active))
+  other.classList.toggle('chosen',active)
+  if(view===0)other.textContent=other.dataset.mode==='1'?(active?'收起答案':'核对本题'):(active?'收起步骤':'查看步骤')
+ }
+ panel.querySelector('.esteps').hidden=btn.dataset.mode!=='2'
+ panel.hidden=!open
+}
 function examRead(v=vol,w=0,at=0){
  if(vol!==v)until=0
  vol=v;view=w
  const entries=sheets.slice(starts[v],starts[v+1])
  const controls=(arr,sel,fn)=>arr.map((a,i)=>'<button class="'+(i===sel?'chosen':'')+'" onclick="'+fn(i)+'">'+a+'</button>').join('')
  const root=document.querySelector('#xvol')
- root.innerHTML='<div class="ebar">'+controls(['ZC1','ZC2','ZC3','ZC4'],v,i=>'examRead('+i+')')+'</div><div class="eswitch"><div class="ebar">'+controls(['只看题目','核对答案','分步解析'],w,i=>'examRead(vol,'+i+',examPosition())')+'</div><select aria-label="按题号跳转" onchange="examJump(+this.value)">'+entries.map((_,i)=>'<option value="'+i+'">'+examName(i)+'</option>').join('')+'</select> <button id="etime" onclick="until=until?0:Date.now()+6000000;examTimer()"></button></div><p>内组 ZC'+(v+1)+'　/　'+entries.length+' 题　·　100 分　'+(w===1?'点题号查看步骤':'轻点题图可放大')+'</p>'+entries.map(([pic,ans,...steps],i)=>{
- const link='<button onclick="examRead(vol,2,'+i+')">'+examName(i)+'</button>'
+ root.innerHTML='<div class="ebar">'+controls(['ZC1','ZC2','ZC3','ZC4'],v,i=>'examRead('+i+')')+'</div><div class="eswitch"><div class="ebar">'+controls(['逐题自测','整卷答案','整卷解析'],w,i=>'examRead(vol,'+i+',examPosition())')+'</div><select aria-label="按题号跳转" onchange="examJump(+this.value)">'+entries.map((_,i)=>'<option value="'+i+'">'+examName(i)+'</option>').join('')+'</select> <button id="etime" onclick="until=until?0:Date.now()+6000000;examTimer()"></button></div><p>内组 ZC'+(v+1)+'　/　'+entries.length+' 题　·　100 分　'+(w===1?'点题号展开本题步骤':w===0?'点本题按钮展开，再点收起':'轻点题图可放大')+'</p>'+entries.map(([pic,ans,...steps],i)=>{
+ const toggle=(mode,title)=>'<button type="button" aria-expanded="false" aria-controls="explain'+i+'" data-mode="'+mode+'" onclick="toggleExamItem(this)">'+title+'</button>'
  const label='<b>'+examName(i)+'</b>'
  const img='<div class="eimg"><img src="data:image/webp;base64,'+pic+'" alt="'+examName(i)+' 原题" onclick="this.classList.toggle(\'wide\')"></div>'
  const answer='<div class="eans">'+escExam(ans)+'</div>'
- const solve=()=>steps.map((s,j)=>'<div class="estep"><b>'+String(j+1).padStart(2,'0')+'　'+escExam(s.slice(0,s.indexOf(':')))+'</b><div>'+escExam(s.slice(s.indexOf(':')+1))+'</div></div>').join('')
- return '<div class="ecard" id="eq'+i+'">'+(w===1?link+answer:label+img+(w===2?answer+solve():'<button onclick="examRead(vol,1,'+i+')">核对本题</button> <button onclick="examRead(vol,2,'+i+')">查看步骤</button>'))+'</div>'
+ const solution=steps.map((s,j)=>'<div class="estep"><b>'+String(j+1).padStart(2,'0')+'　'+escExam(s.slice(0,s.indexOf(':')))+'</b><div>'+escExam(s.slice(s.indexOf(':')+1))+'</div></div>').join('')
+ const panel='<div id="explain'+i+'" hidden>'+(w===0?answer:'')+'<div class="esteps">'+solution+'</div></div>'
+ const body=w===1?toggle(2,examName(i)+' · 步骤')+answer+panel:label+img+(w===2?answer+solution:toggle(1,'核对本题')+' '+toggle(2,'查看步骤')+panel)
+ return '<div class="ecard" id="eq'+i+'">'+body+'</div>'
  }).join('')
  examTimer()
  if(at)examJump(at);else root.scrollIntoView()
